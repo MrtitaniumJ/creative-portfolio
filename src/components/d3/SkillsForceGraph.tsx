@@ -226,8 +226,8 @@ export default function SkillsForceGraph({ reduceMotion }: { reduceMotion: boole
         .attr("flood-opacity", 0.35);
 
       const linkGroup = (d: d3.SimulationLinkDatum<SimNode>) => {
-        const s = d.source;
-        const t = d.target;
+        const s = d.source as SimNode | string;
+        const t = d.target as SimNode | string;
         const ns = typeof s === "string" ? nodeMap.get(s) : s;
         const nt = typeof t === "string" ? nodeMap.get(t) : t;
         if (ns?.kind === "root") return nt?.group ?? 0;
