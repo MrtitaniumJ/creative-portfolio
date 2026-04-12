@@ -120,7 +120,7 @@ export default function Skills() {
 
         <motion.div
           variants={rise}
-          className="relative z-10 mt-12 min-w-0 w-full md:mt-14"
+          className="relative z-10 mt-12 min-w-0 w-full md:mt-14 lg:mt-20"
         >
           <SkillsForceGraph reduceMotion={reducedMotion} />
         </motion.div>
