@@ -114,7 +114,7 @@ function ProjectCard({
   return (
     <article
       id={compact ? undefined : `project-panel-${project.id}`}
-      className={`mx-auto flex h-full w-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 shadow-[0_20px_50px_-28px_rgba(15,23,42,0.18)] ring-1 ring-slate-900/3 backdrop-blur-sm dark:border-white/10 dark:bg-zinc-900/90 dark:shadow-[0_20px_50px_-28px_rgba(0,0,0,0.45)] dark:ring-white/5 ${
+      className={`mx-auto flex h-full w-full flex-col overflow-hidden rounded-2xl glass-premium transition-transform duration-300 hover:-translate-y-1 hover:shadow-2xl ${
         compact ? "max-w-none" : "max-w-md sm:max-w-lg md:max-w-xl"
       }`}
     >

@@ -36,10 +36,13 @@ function TopographicGrid({
   }, []);
 
   const smoothMouse = useRef({ x: 0, y: 0 });
+  const materialRef = useRef<THREE.MeshBasicMaterial>(null);
+  const baseColor = useMemo(() => new THREE.Color(wireColor), [wireColor]);
+  const highlightColor = useMemo(() => new THREE.Color("#e879f9"), []);
 
   useFrame((state, delta) => {
     const positions = geometry.getAttribute("position") as THREE.BufferAttribute;
-    const t = state.clock.elapsedTime * 0.3; // Slower, imposing data wave
+    const t = state.clock.getElapsedTime() * 0.3; // Slower, imposing data wave
     const m = mouseRef.current;
 
     // Smooth interpolation for the mouse tracking
@@ -92,11 +95,17 @@ function TopographicGrid({
         meshRef.current.position.y = -4 + smoothMouse.current.y * 1;
         meshRef.current.rotation.z = smoothMouse.current.x * 0.05;
     }
+
+    if (materialRef.current) {
+      const mouseSpeed = Math.sqrt(m.x * m.x + m.y * m.y);
+      materialRef.current.color.lerpColors(baseColor, highlightColor, mouseSpeed * 0.4);
+    }
   });
 
   return (
     <mesh ref={meshRef} geometry={geometry}>
       <meshBasicMaterial
+        ref={materialRef}
         color={wireColor}
         wireframe={true}
         transparent={true}

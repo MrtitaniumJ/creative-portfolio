@@ -73,8 +73,8 @@ export default function AboutMe() {
         whileInView="show"
         viewport={{ once: true, amount: 0.18 }}
       >
-        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:items-stretch lg:gap-14">
-          <div className="flex min-h-0 flex-col lg:col-span-7 lg:order-1 lg:h-full lg:justify-start lg:py-0">
+        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:items-stretch lg:gap-14 md:gap-16">
+          <div className="flex min-h-0 flex-col lg:col-span-7 lg:order-1 lg:h-full lg:justify-start lg:py-0 py-4 lg:py-8">
             <motion.p
               variants={rise}
               className="type-kicker mb-2 lg:mb-2.5"
