@@ -102,6 +102,7 @@ export default function SkillsForceGraph({ reduceMotion }: { reduceMotion: boole
 
       const nodes = cloneNodes();
       const links = cloneLinks();
+      const nodeMap = new Map(nodes.map((n) => [n.id, n]));
 
       for (const n of nodes) {
         if (n.kind === "root" || n.kind === "category") {
@@ -129,7 +130,7 @@ export default function SkillsForceGraph({ reduceMotion }: { reduceMotion: boole
 
       const cx = width / 2;
       const cy = height / 2;
-      const root = nodes.find((n) => n.id === "root");
+      const root = nodeMap.get("root");
       const categories = nodes.filter((n) => n.kind === "category");
       if (root) {
         root.x = cx;
@@ -141,13 +142,19 @@ export default function SkillsForceGraph({ reduceMotion }: { reduceMotion: boole
         n.x = cx + Math.cos(a) * ringR;
         n.y = cy + Math.sin(a) * ringR;
       });
+
+      const skillToCategory = new Map<string, string>();
+      for (const l of links) {
+        skillToCategory.set(l.target, l.source);
+      }
+
       const skillJitter = narrow ? 10 : compact ? 16 : 22;
       const skillBase = narrow ? 14 : compact ? 20 : 28;
       nodes
         .filter((n) => n.kind === "skill")
         .forEach((n) => {
-          const cat = links.find((l) => l.target === n.id)?.source as string | undefined;
-          const parent = nodes.find((p) => p.id === cat);
+          const catId = skillToCategory.get(n.id);
+          const parent = catId ? nodeMap.get(catId) : undefined;
           const angle = Math.random() * Math.PI * 2;
           const dist = (parent?.radius ?? 36) + n.radius + skillBase + Math.random() * skillJitter;
           n.x = (parent?.x ?? cx) + Math.cos(angle) * dist;
@@ -219,10 +226,10 @@ export default function SkillsForceGraph({ reduceMotion }: { reduceMotion: boole
         .attr("flood-opacity", 0.35);
 
       const linkGroup = (d: d3.SimulationLinkDatum<SimNode>) => {
-        const s = d.source as SimNode | string;
-        const t = d.target as SimNode | string;
-        const ns = typeof s === "string" ? nodes.find((x) => x.id === s) : s;
-        const nt = typeof t === "string" ? nodes.find((x) => x.id === t) : t;
+        const s = d.source;
+        const t = d.target;
+        const ns = typeof s === "string" ? nodeMap.get(s) : s;
+        const nt = typeof t === "string" ? nodeMap.get(t) : t;
         if (ns?.kind === "root") return nt?.group ?? 0;
         if (nt?.kind === "root") return ns?.group ?? 0;
         return ns?.group ?? 1;
@@ -496,7 +503,7 @@ export default function SkillsForceGraph({ reduceMotion }: { reduceMotion: boole
         });
 
       const linkEnd = (e: SimNode | string): SimNode =>
-        typeof e === "string" ? nodes.find((n) => n.id === e)! : e;
+        (typeof e === "string" ? nodeMap.get(e) : e) as SimNode;
 
       const tick = () => {
         linkSel
