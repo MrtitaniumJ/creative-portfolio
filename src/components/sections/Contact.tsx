@@ -75,7 +75,7 @@ export default function Contact() {
               <a
                 href="https://www.linkedin.com/in/jatin-sharma-82121217a/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className={socialBtnClass}
               >
                 <FaLinkedin className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -84,7 +84,7 @@ export default function Contact() {
               <a
                 href="https://github.com/MrtitaniumJ"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className={socialBtnClass}
               >
                 <FaGithub className="h-5 w-5 sm:h-6 sm:w-6" />
