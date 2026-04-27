@@ -57,12 +57,4 @@ export function roundedHexPath(
   return p.toString();
 }
 
-export function skillRingProgress(id: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < id.length; i++) {
-    h ^= id.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  const t = (h >>> 0) / 0xffffffff;
-  return 0.5 + t * 0.42;
-}
+export { skillRingProgress } from "./skillRingProgress";
