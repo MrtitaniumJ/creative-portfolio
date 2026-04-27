@@ -15,8 +15,7 @@ export interface SkillLayoutOpts {
   pad?: number;
 }
 
-function measureLine(ctx: CanvasRenderingContext2D, text: string, fontSize: number): number {
-  ctx.font = `${FONT_WEIGHT} ${fontSize}px ${FAMILY}`;
+function measureLine(ctx: CanvasRenderingContext2D, text: string): number {
   return ctx.measureText(text).width;
 }
 
@@ -31,7 +30,8 @@ function tryFit(
   if (!ctx) return { lines, fontSize: 9, radius: minR };
   let best: SkillLabelLayout = { lines, fontSize: 7, radius: maxR };
   for (let fs = 11.5; fs >= 6.75; fs -= 0.5) {
-    const widths = lines.map((l) => measureLine(ctx, l, fs));
+    ctx.font = `${FONT_WEIGHT} ${fs}px ${FAMILY}`;
+    const widths = lines.map((l) => measureLine(ctx, l));
     const wMax = Math.max(0, ...widths);
     const lineGap = fs * 0.15;
     const h = lines.length * fs + (lines.length - 1) * lineGap;
