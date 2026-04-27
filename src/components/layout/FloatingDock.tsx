@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Home,
   User,
@@ -24,12 +24,17 @@ type NavId = (typeof navItems)[number]["id"];
 
 export default function FloatingDock() {
   const [activeId, setActiveId] = useState<NavId>("hero");
+  const elementsRef = useRef<Map<string, HTMLElement | null>>(new Map());
 
   const updateActive = useCallback(() => {
     const threshold = Math.min(window.innerHeight * 0.32, 280);
     let current: NavId = "hero";
     for (const item of navItems) {
-      const el = document.getElementById(item.id);
+      let el = elementsRef.current.get(item.id);
+      if (el === undefined) {
+        el = document.getElementById(item.id);
+        elementsRef.current.set(item.id, el);
+      }
       if (!el) continue;
       const top = el.getBoundingClientRect().top;
       if (top <= threshold) current = item.id;
