@@ -1,4 +1,5 @@
 import { getSiteUrl, SITE_DESCRIPTION } from "@/lib/site";
+import { safeJsonStringify } from "@/lib/safe-json";
 
 export default function JsonLd() {
   const url = getSiteUrl();
@@ -26,7 +27,7 @@ export default function JsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonStringify(data) }}
     />
   );
 }
